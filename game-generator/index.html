@@ -3,9 +3,24 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ArcadeForge AI — One-Prompt Playable Game Generator</title>
-    <meta name="description" content="Turn a single text prompt into a playable HTML5 browser game with sound effects, score system, and 1-click download.">
+    <title>Free AI 3D & 2D Game Generator — HTML5 Browser Game & Android APK Builder</title>
+<meta name="description" content="Build playable 3D Three.js FPS/racing games and 2D HTML5 arcade games from text prompts. Includes enemy AI, sound effects, live play, and 1-click Android APK project export.">
+<meta name="keywords" content="AI 3D game generator free, text to HTML5 game maker, AI game builder Android APK, Three.js browser game creator, free AI game studio">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://forgeai-hub-pi.vercel.app/game-generator/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ArcadeForge AI Game Studio",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web Browser, Android",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+  "description": "Multi-agent AI game builder that creates playable 3D Three.js and 2D HTML5 games with Android APK Capacitor export."
+}
+</script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -15,28 +30,24 @@
         @keyframes spin { 100% { transform: rotate(360deg); } }
     </style>
 
-    <!-- ========================================================= -->
-    <!-- PASTE YOUR ADSTERRA / MONETAG HEAD / SOCIAL BAR CODE HERE -->
-    <!-- ========================================================= -->
-     <script>
-  atOptions = {
-    'key' : '99e7f103be1703d4d270754f698f48eb',
-    'format' : 'iframe',
-    'height' : 60,
-    'width' : 468,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://abscloud.org/1/f82690d8154571c505b1fc9d7ed172e2"></script>
-https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
-<script src="https://bauval.org/22/99e7f103be1703d4d270754f698f48eb"></script>
+    <!-- ADSTERRA / MONETAG HEAD SCRIPTS -->
+    <script>
+      atOptions = {
+        'key' : '99e7f103be1703d4d270754f698f48eb',
+        'format' : 'iframe',
+        'height' : 60,
+        'width' : 468,
+        'params' : {}
+      };
+    </script>
+    <script data-cfasync="false" src="https://abscloud.org/1/f82690d8154571c505b1fc9d7ed172e2"></script>
+    <script src="https://bauval.org/22/99e7f103be1703d4d270754f698f48eb"></script>
 </head>
 <body class="bg-[#090d16] text-slate-100 h-screen flex flex-col overflow-hidden font-sans">
 
     <!-- Top Header -->
     <header class="h-14 bg-slate-900/95 border-b border-slate-800 px-4 flex items-center justify-between shrink-0 z-20">
         <div class="flex items-center gap-3">
-            <!-- Back to Hub Button -->
             <a href="../" title="Back to ForgeAI Hub"
                class="flex items-center gap-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 px-2.5 py-1.5 rounded-lg transition">
                 <i class="fa-solid fa-arrow-left"></i>
@@ -48,15 +59,14 @@ https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
             <div>
                 <h1 class="font-bold text-base tracking-tight flex items-center gap-2">
                     ArcadeForge AI
-                    <span class="text-[10px] uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full">Game Studio</span>
+                    <span class="text-[10px] uppercase tracking-wider bg-purple-500/20 text-purple-300 border border-purple-500/30 px-2 py-0.5 rounded-full">Agentic Studio v2</span>
                 </h1>
-                <p class="text-[11px] text-slate-400 hidden sm:block">Create & Play Instant HTML5 Games from 1 Prompt</p>
+                <p class="text-[11px] text-slate-400 hidden sm:block">Multi-File 3D/2D Game Agent + Android APK Builder</p>
             </div>
         </div>
 
         <!-- Top Ad Banner Slot (468x60) -->
-        <div id="ad-top-banner" class="hidden lg:flex items-center justify-center bg-slate-950/80 border border-dashed border-slate-700 rounded px-4 py-1 text-[11px] text-slate-500 min-w-[468px] h-10">
-            <!-- Paste Adsterra/Monetag 468x60 Banner Script Here -->
+        <div id="ad-top-banner" class="hidden xl:flex items-center justify-center bg-slate-950/80 border border-dashed border-slate-700 rounded px-4 py-1 text-[11px] text-slate-500 min-w-[468px] h-10">
             <span>Ad Space (468x60) — Gaming Audience High-CPM Slot</span>
         </div>
 
@@ -66,9 +76,13 @@ https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
                 <span id="status-dot" class="w-2 h-2 rounded-full bg-amber-400"></span>
                 <span id="status-text">API Setup</span>
             </button>
-            <button onclick="downloadGame()" id="download-btn" disabled class="flex items-center gap-1.5 text-xs bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium px-3 py-1.5 rounded-lg transition">
-                <i class="fa-solid fa-download"></i>
-                <span class="hidden sm:inline">Download Game</span>
+            <button onclick="openApkModal()" id="apk-btn" disabled class="flex items-center gap-1.5 text-xs bg-amber-600 hover:bg-amber-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-semibold px-3 py-1.5 rounded-lg transition shadow-lg shadow-amber-600/20">
+                <i class="fa-brands fa-android"></i>
+                <span class="hidden sm:inline">Build APK</span>
+            </button>
+            <button onclick="downloadProjectZip()" id="download-btn" disabled class="flex items-center gap-1.5 text-xs bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 disabled:cursor-not-allowed text-white font-medium px-3 py-1.5 rounded-lg transition">
+                <i class="fa-solid fa-file-zipper"></i>
+                <span class="hidden sm:inline">Download ZIP</span>
             </button>
         </div>
     </header>
@@ -76,71 +90,103 @@ https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
     <!-- Main Split Studio -->
     <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
 
-        <!-- Left Sidebar: Prompt & Game Presets -->
-        <aside class="w-full md:w-[380px] lg:w-[420px] bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col shrink-0 h-[46%] md:h-full">
+        <!-- Left Sidebar: Prompt, Engine Mode & Autonomous Agent Steps -->
+        <aside class="w-full md:w-[390px] lg:w-[430px] bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col shrink-0 h-[48%] md:h-full">
             <div class="p-4 flex-1 overflow-y-auto space-y-4">
                 <div>
                     <div class="flex items-center justify-between mb-1.5">
                         <label class="text-xs font-semibold uppercase tracking-wider text-slate-300">
-                            <i class="fa-solid fa-wand-sparkles text-purple-400 mr-1"></i> Describe Your Game
+                            <i class="fa-solid fa-robot text-purple-400 mr-1"></i> Game Mission Prompt
                         </label>
                         <button onclick="resetStudio()" class="text-[11px] text-slate-400 hover:text-rose-400 transition">
-                            <i class="fa-solid fa-rotate-right mr-1"></i>New Game
+                            <i class="fa-solid fa-rotate-right mr-1"></i>New Project
                         </button>
                     </div>
 
                     <textarea id="prompt-input" rows="4"
-                        placeholder="Example: Create a neon space shooter game where my spaceship dodges asteroids, shoots lasers with Spacebar, collects shield power-ups, and has a boss fight at 500 points..."
+                        placeholder="Example: Build an IGI-style 3D tactical first-person shooter in a military compound with a visible 3D assault rifle, humanoid enemy soldiers patrolling near buildings, ammo/health HUD, and a Mission Accomplished Win screen when all 6 soldiers are eliminated..."
                         class="w-full bg-slate-950 border border-slate-700 focus:border-purple-500 focus:ring-1 focus:ring-purple-500 rounded-xl p-3 text-sm text-slate-100 placeholder-slate-500 outline-none resize-none transition"></textarea>
 
-                    <div class="mt-2 flex items-center justify-between gap-2">
-                        <select id="genre-preset" class="bg-slate-950 border border-slate-700 text-xs text-slate-300 rounded-lg px-2.5 py-2 outline-none focus:border-purple-500">
-                            <option value="Neon Retro Arcade">Style: Neon Arcade</option>
-                            <option value="2D Endless Runner / Platformer">Style: Platformer</option>
-                            <option value="Top-Down Car Racing / Traffic Dodge">Style: Car Racing</option>
-                            <option value="Fast-Paced Puzzle / Reflex">Style: Puzzle / Reflex</option>
-                            <option value="Cyberpunk Action Shooter">Style: Action Shooter</option>
+                    <div class="mt-2 grid grid-cols-2 gap-2">
+                        <select id="engine-mode" class="bg-slate-950 border border-slate-700 text-xs text-purple-300 font-medium rounded-lg px-2.5 py-2 outline-none focus:border-purple-500">
+                            <option value="threejs-3d">Engine: 3D Three.js (FPS / 3D)</option>
+                            <option value="canvas-2d">Engine: 2D Arcade Canvas</option>
                         </select>
 
-                        <button onclick="generateGame()" id="generate-btn"
-                            class="flex-1 bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold text-sm py-2 px-4 rounded-lg shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2 transition cursor-pointer">
-                            <i class="fa-solid fa-play"></i>
-                            <span id="gen-btn-text">Create Game</span>
+                        <select id="genre-preset" class="bg-slate-950 border border-slate-700 text-xs text-slate-300 rounded-lg px-2.5 py-2 outline-none focus:border-purple-500">
+                            <option value="Tactical Military FPS (IGI Style)">Style: Tactical FPS</option>
+                            <option value="3D Highway Car Racing">Style: 3D Car Racing</option>
+                            <option value="Cyberpunk Action Shooter">Style: Cyberpunk Action</option>
+                            <option value="3D Survival / Zombie Arena">Style: Survival Arena</option>
+                            <option value="Neon Retro Arcade">Style: Neon Arcade</option>
+                        </select>
+                    </div>
+
+                    <button onclick="runAutonomousAgent()" id="generate-btn"
+                        class="mt-2.5 w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold text-sm py-2.5 px-4 rounded-xl shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2 transition cursor-pointer">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span id="gen-btn-text">Run Multi-Agent Game Builder</span>
+                    </button>
+                </div>
+
+                <!-- 1-Click Pro Game Prompts -->
+                <div>
+                    <p class="text-[11px] font-medium text-slate-400 mb-2">1-Click Advanced Game Presets:</p>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="useSample('Create an IGI-style 3D tactical first-person military mission with a visible 3D M4 rifle + muzzle flash, concrete bunkers, watchtowers, crates, 6 articulated humanoid enemy soldiers who patrol and shoot back, headshot/body hit detection, health & ammo HUD, and a Victory Mission Accomplished overlay when all enemies are eliminated.', 'threejs-3d', 'Tactical Military FPS (IGI Style)')" class="text-[11px] bg-purple-950/60 hover:bg-purple-900/60 text-purple-200 px-2.5 py-1 rounded-md border border-purple-700/50 transition">
+                            <i class="fa-solid fa-crosshairs mr-1"></i>3D IGI Tactical FPS
+                        </button>
+                        <button onclick="useSample('Create a 3D highway car racing game with a detailed player sports car, 3 lanes, oncoming traffic cars, nitro boost with speed lines, coin pickups, speedometer HUD, and Game Over / Restart panel.', 'threejs-3d', '3D Highway Car Racing')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 transition">
+                            <i class="fa-solid fa-car mr-1"></i>3D Highway Racer
+                        </button>
+                        <button onclick="useSample('Create a 3D sci-fi arena shooter with a visible plasma rifle, glowing alien drones, cover pillars, wave counter, boss enemy on Wave 3, and Victory screen.', 'threejs-3d', 'Cyberpunk Action Shooter')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 transition">
+                            <i class="fa-solid fa-jet-fighter mr-1"></i>3D Arena Shooter
+                        </button>
+                        <button onclick="useSample('Create a 2D cyberpunk platformer shooter with animated hero sprite, double jump, plasma gun, robotic enemies with health bars, boss fight, and Victory screen.', 'canvas-2d', 'Neon Retro Arcade')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 transition">
+                            <i class="fa-solid fa-gamepad mr-1"></i>2D Cyber Commando
                         </button>
                     </div>
                 </div>
 
-                <!-- 1-Click Viral Game Prompts -->
-                <div>
-                    <p class="text-[11px] font-medium text-slate-400 mb-2">1-Click Viral Game Ideas:</p>
-                    <div class="flex flex-wrap gap-1.5">
-                        <button onclick="useSample('Create a 3-lane highway car racing game with nitro boost, coin pickups, increasing traffic speed, and high score tracker.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 transition">Highway Racer</button>
-                        <button onclick="useSample('Build a neon cyber-snake game with glowing food orbs, speed power-ups, combo multiplier, and synthesized retro sound effects.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 transition">Cyber Snake</button>
-                        <button onclick="useSample('Create an endless jungle ninja runner game with double-jump, sliding under obstacles, coin collection, and day-night background shift.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 transition">Ninja Runner</button>
-                        <button onclick="useSample('Build a brick-breaker arcade game with multi-ball power-up, laser paddle, particle explosions, and 3 progressive levels.')" class="text-[11px] bg-slate-800 hover:bg-slate-700 text-slate-300 px-2.5 py-1 rounded-md border border-slate-700 transition">Brick Breaker</button>
+                <!-- Manus-Style Autonomous Agent Execution Log -->
+                <div id="agent-pipeline" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs space-y-2.5">
+                    <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+                        <span class="font-bold text-purple-400 flex items-center gap-1.5">
+                            <i class="fa-solid fa-microchip"></i> Autonomous Agent Pipeline
+                        </span>
+                        <span id="agent-timer" class="text-[10px] text-slate-500 font-mono">Active</span>
                     </div>
+
+                    <div id="step-1" class="flex items-center gap-2.5 text-slate-400">
+                        <span class="step-icon w-4 text-center"><i class="fa-regular fa-circle"></i></span>
+                        <span>1. Architect Agent: Designing Game Blueprint</span>
+                    </div>
+                    <div id="step-2" class="flex items-center gap-2.5 text-slate-400">
+                        <span class="step-icon w-4 text-center"><i class="fa-regular fa-circle"></i></span>
+                        <span>2. 3D Models, Weapons & Audio Engine (world_models.js)</span>
+                    </div>
+                    <div id="step-3" class="flex items-center gap-2.5 text-slate-400">
+                        <span class="step-icon w-4 text-center"><i class="fa-regular fa-circle"></i></span>
+                        <span>3. Combat AI, HUD & Win/Loss Panels (game_core.js)</span>
+                    </div>
+                    <div id="step-4" class="flex items-center gap-2.5 text-slate-400">
+                        <span class="step-icon w-4 text-center"><i class="fa-regular fa-circle"></i></span>
+                        <span>4. Packaging Multi-File Project & APK Config</span>
+                    </div>
+
+                    <p id="agent-status-msg" class="text-[11px] text-slate-400 pt-1 border-t border-slate-800/80"></p>
                 </div>
 
-                <!-- Status Log -->
-                <div id="build-log" class="hidden bg-slate-950 border border-slate-800 rounded-xl p-3 text-xs space-y-1.5">
-                    <div class="flex items-center gap-2 text-purple-400 font-medium">
-                        <div id="log-spinner" class="w-3.5 h-3.5 border-2 border-slate-700 loader-spin rounded-full"></div>
-                        <span id="log-title">Coding game physics & canvas engine...</span>
-                    </div>
-                    <p id="log-sub" class="text-[11px] text-slate-400">Click inside the game screen after loading to activate keyboard controls.</p>
-                </div>
-
-                <!-- Sidebar Ad Slot (300x250 Native / Display Banner) -->
-                <div id="ad-sidebar-box" class="bg-slate-950/70 border border-dashed border-slate-800 rounded-xl p-3 flex flex-col items-center justify-center text-center min-h-[140px]">
-                    <!-- Paste Adsterra 300x250 or Native Banner Script Here -->
+                <!-- Sidebar Ad Slot (300x250) -->
+                <div id="ad-sidebar-box" class="bg-slate-950/70 border border-dashed border-slate-800 rounded-xl p-3 flex flex-col items-center justify-center text-center min-h-[120px]">
                     <span class="text-[10px] uppercase tracking-widest text-slate-600 mb-1">Advertisement</span>
                     <p class="text-xs text-slate-500">Adsterra / Monetag 300x250 Native Ad Slot</p>
                 </div>
             </div>
         </aside>
 
-        <!-- Right Panel: Playable Game Stage & Source Code -->
-        <section class="flex-1 flex flex-col bg-[#060911] overflow-hidden h-[54%] md:h-full">
+        <!-- Right Panel: Playable Game Stage & Multi-File Explorer -->
+        <section class="flex-1 flex flex-col bg-[#060911] overflow-hidden h-[52%] md:h-full">
             
             <!-- Stage Toolbar -->
             <div class="h-11 bg-slate-900/90 border-b border-slate-800 px-3 flex items-center justify-between shrink-0">
@@ -149,21 +195,18 @@ https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
                         <i class="fa-solid fa-gamepad mr-1"></i>Play Game
                     </button>
                     <button onclick="switchTab('code')" id="tab-code" class="text-xs font-medium px-3 py-1 rounded-md text-slate-400 hover:text-white transition">
-                        <i class="fa-solid fa-code mr-1"></i>Game Code
+                        <i class="fa-solid fa-folder-tree mr-1"></i>Project Files (6)
                     </button>
                 </div>
 
-                <div class="hidden sm:flex items-center gap-2 text-[11px] text-slate-400">
-                    <i class="fa-solid fa-keyboard text-purple-400"></i>
-                    <span>Click game canvas to focus controls</span>
+                <div class="hidden lg:flex items-center gap-2 text-[11px] text-slate-400">
+                    <i class="fa-solid fa-mouse-pointer text-purple-400"></i>
+                    <span>Click game screen to lock mouse / controls</span>
                 </div>
 
                 <div class="flex items-center gap-2">
-                    <button onclick="restartGame()" id="restart-btn" disabled class="text-xs bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 px-2.5 py-1 rounded-md border border-slate-700 transition" title="Reload Game">
+                    <button onclick="restartGame()" id="restart-btn" disabled class="text-xs bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 px-2.5 py-1 rounded-md border border-slate-700 transition">
                         <i class="fa-solid fa-rotate-left mr-1"></i>Reload
-                    </button>
-                    <button onclick="copyCode()" id="copy-btn" disabled class="text-xs bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 px-2.5 py-1 rounded-md border border-slate-700 transition">
-                        <i class="fa-regular fa-copy mr-1"></i>Copy
                     </button>
                     <button onclick="openFullscreen()" id="fullscreen-btn" disabled class="text-xs bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-200 px-2.5 py-1 rounded-md border border-slate-700 transition" title="Play Fullscreen">
                         <i class="fa-solid fa-expand"></i>
@@ -173,25 +216,38 @@ https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
 
             <!-- Playable Stage Container -->
             <div id="view-play" class="flex-1 flex items-center justify-center overflow-hidden p-0 sm:p-3 relative">
-                
-                <!-- Empty State -->
                 <div id="empty-state" class="text-center max-w-md px-6">
                     <div class="w-16 h-16 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center mx-auto mb-4 text-purple-400 text-2xl shadow-inner">
-                        <i class="fa-solid fa-joystick"></i>
+                        <i class="fa-solid fa-cubes"></i>
                     </div>
-                    <h2 class="text-lg font-bold text-slate-200 mb-1">Your Playable Game Stage</h2>
+                    <h2 class="text-lg font-bold text-slate-200 mb-1">Manus-Style Autonomous Game Studio</h2>
                     <p class="text-xs text-slate-400 leading-relaxed">
-                        Type any game idea on the left and click <strong class="text-purple-400">Create Game</strong>. The AI will build a complete HTML5 game with graphics, score, and sound effects ready to play right here!
+                        Click <strong class="text-purple-300">3D IGI Tactical FPS</strong> or type your own mission. Our 4-stage AI agent builds separate 3D models, weapons, enemy AI, Win/Loss screens, and a ready-to-compile <strong>Android APK</strong> project.
                     </p>
                 </div>
 
-                <!-- Live Playable Game Iframe -->
-                <iframe id="game-frame" class="hidden w-full h-full bg-black rounded-none sm:rounded-xl shadow-2xl border border-slate-800" sandbox="allow-scripts allow-pointer-lock"></iframe>
+                <iframe id="game-frame" class="hidden w-full h-full bg-black rounded-none sm:rounded-xl shadow-2xl border border-slate-800" sandbox="allow-scripts allow-pointer-lock allow-same-origin"></iframe>
             </div>
 
-            <!-- Code Container -->
-            <div id="view-code" class="hidden flex-1 overflow-auto bg-[#0b1120] p-4">
-                <pre><code id="code-output" class="text-xs font-mono text-purple-300 whitespace-pre-wrap break-words"></code></pre>
+            <!-- Multi-File Explorer & Code Viewer -->
+            <div id="view-code" class="hidden flex-1 flex flex-col overflow-hidden bg-[#0b1120]">
+                <div class="bg-slate-900 border-b border-slate-800 px-3 py-1.5 flex items-center justify-between gap-2 overflow-x-auto shrink-0">
+                    <div id="file-tabs" class="flex items-center gap-1.5 text-xs">
+                        <button onclick="selectFile('index.html')" data-file="index.html" class="file-tab px-2.5 py-1 rounded bg-purple-600/20 text-purple-300 border border-purple-500/40 font-mono">index.html</button>
+                        <button onclick="selectFile('world_models.js')" data-file="world_models.js" class="file-tab px-2.5 py-1 rounded text-slate-400 hover:text-white font-mono">world_models.js</button>
+                        <button onclick="selectFile('game_core.js')" data-file="game_core.js" class="file-tab px-2.5 py-1 rounded text-slate-400 hover:text-white font-mono">game_core.js</button>
+                        <button onclick="selectFile('capacitor.config.json')" data-file="capacitor.config.json" class="file-tab px-2.5 py-1 rounded text-slate-400 hover:text-white font-mono">capacitor.config.json</button>
+                        <button onclick="selectFile('package.json')" data-file="package.json" class="file-tab px-2.5 py-1 rounded text-slate-400 hover:text-white font-mono">package.json</button>
+                        <button onclick="selectFile('.github/workflows/build-apk.yml')" data-file=".github/workflows/build-apk.yml" class="file-tab px-2.5 py-1 rounded text-amber-400 hover:text-amber-300 font-mono">build-apk.yml</button>
+                    </div>
+                    <button onclick="copyActiveFile()" id="copy-btn" class="text-xs bg-slate-800 hover:bg-slate-700 text-slate-200 px-2.5 py-1 rounded border border-slate-700 shrink-0">
+                        <i class="fa-regular fa-copy mr-1"></i>Copy File
+                    </button>
+                </div>
+
+                <div class="flex-1 overflow-auto p-4">
+                    <pre><code id="code-output" class="text-xs font-mono text-purple-200 whitespace-pre-wrap break-words"></code></pre>
+                </div>
             </div>
         </section>
     </main>
@@ -208,7 +264,7 @@ https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
 
             <div class="space-y-3 text-xs">
                 <div>
-                    <label class="block text-slate-300 font-medium mb-1">1. Cloudflare Worker Proxy URL (Recommended for Public Site)</label>
+                    <label class="block text-slate-300 font-medium mb-1">1. Cloudflare Worker Proxy URL (For Public Site)</label>
                     <input id="proxy-url-input" type="url" placeholder="https://your-worker.your-subdomain.workers.dev"
                         class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-purple-500">
                 </div>
@@ -220,8 +276,8 @@ https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
                 </div>
 
                 <div>
-                    <label class="block text-slate-300 font-medium mb-1">2. Free Google Gemini API Key</label>
-                    <input id="gemini-key-input" type="password" placeholder="AIzaSy..."
+                    <label class="block text-slate-300 font-medium mb-1">2. Google Gemini API Key</label>
+                    <input id="gemini-key-input" type="password" placeholder="AIzaSy... or AQ..."
                         class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-purple-500">
                 </div>
             </div>
@@ -233,233 +289,57 @@ https://araplhn.org/4/86ad5368805a54d6d207e815dc08c6d1
         </div>
     </div>
 
-    <script>
-        // =========================================================================
-        // PASTE YOUR CLOUDFLARE WORKER URL HERE BEFORE DEPLOYING PUBLICLY
-        // =========================================================================
-        const DEFAULT_PROXY_URL = "";
+    <!-- Android APK Build Studio Modal -->
+    <div id="apk-modal" class="hidden fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                <h3 class="font-bold text-base flex items-center gap-2 text-amber-400">
+                    <i class="fa-brands fa-android text-lg"></i> Android APK Build Studio (Capacitor + Cloud CI)
+                </h3>
+                <button onclick="closeApkModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+            </div>
 
-        let currentGameHTML = "";
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">Android App Name</label>
+                    <input id="apk-app-name" type="text" value="Tactical Strike 3D"
+                        class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">Package ID (Bundle ID)</label>
+                    <input id="apk-package-id" type="text" value="com.arcadeforge.tactical3d"
+                        class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none focus:border-amber-500">
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">Screen Orientation</label>
+                    <select id="apk-orientation" class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none">
+                        <option value="landscape">Landscape (Best for 3D / FPS / Racing)</option>
+                        <option value="portrait">Portrait (Best for Arcade / Runner)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-slate-300 font-medium mb-1">Version Code / Name</label>
+                    <input id="apk-version" type="text" value="1.0.0"
+                        class="w-full bg-slate-950 border border-slate-700 rounded-lg px-3 py-2 text-slate-100 outline-none">
+                </div>
+            </div>
 
-        window.addEventListener('DOMContentLoaded', () => {
-            updateStatusBadge();
-        });
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-3.5 text-xs space-y-1.5 text-slate-300">
+                <div class="font-semibold text-emerald-400"><i class="fa-solid fa-circle-check mr-1"></i> Zero-Setup Cloud APK Build Included:</div>
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    Is ZIP mein <code class="text-amber-300">capacitor.config.json</code>, <code class="text-amber-300">AndroidManifest.xml</code>, aur <code class="text-amber-300">.github/workflows/build-apk.yml</code> shaamil hain. Isay GitHub repo mein push karte hi <strong>GitHub Actions</strong> cloud mein compile karke aapko direct downloadable <strong>app-debug.apk</strong> bana kar de dega!
+                </p>
+            </div>
 
-        function getConfig() {
-            return {
-                proxyUrl: localStorage.getItem('af_proxy_url') || DEFAULT_PROXY_URL,
-                geminiKey: localStorage.getItem('af_gemini_key') || ""
-            };
-        }
+            <div class="flex justify-end gap-2 pt-2">
+                <button onclick="closeApkModal()" class="text-xs px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300">Close</button>
+                <button onclick="downloadApkBundle()" class="text-xs px-5 py-2.5 rounded-lg bg-gradient-to-r from-amber-600 to-orange-600 hover:from-amber-500 hover:to-orange-500 text-white font-bold flex items-center gap-2 shadow-lg shadow-amber-600/25">
+                    <i class="fa-brands fa-android"></i> Download Ready-to-Build APK Project (.zip)
+                </button>
+            </div>
+        </div>
+    </div>
 
-        function updateStatusBadge() {
-            const { proxyUrl, geminiKey } = getConfig();
-            const dot = document.getElementById('status-dot');
-            const text = document.getElementById('status-text');
-            if (proxyUrl || geminiKey) {
-                dot.className = "w-2 h-2 rounded-full bg-emerald-400";
-                text.textContent = proxyUrl ? "Engine Ready" : "Key Active";
-            } else {
-                dot.className = "w-2 h-2 rounded-full bg-amber-400";
-                text.textContent = "Setup API Key";
-            }
-        }
-
-        function openSettings() {
-            const { proxyUrl, geminiKey } = getConfig();
-            document.getElementById('proxy-url-input').value = proxyUrl;
-            document.getElementById('gemini-key-input').value = geminiKey;
-            document.getElementById('settings-modal').classList.remove('hidden');
-        }
-
-        function closeSettings() {
-            document.getElementById('settings-modal').classList.add('hidden');
-        }
-
-        function saveSettings() {
-            localStorage.setItem('af_proxy_url', document.getElementById('proxy-url-input').value.trim());
-            localStorage.setItem('af_gemini_key', document.getElementById('gemini-key-input').value.trim());
-            updateStatusBadge();
-            closeSettings();
-        }
-
-        function useSample(text) {
-            document.getElementById('prompt-input').value = text;
-        }
-
-        function resetStudio() {
-            currentGameHTML = "";
-            document.getElementById('prompt-input').value = "";
-            document.getElementById('game-frame').classList.add('hidden');
-            document.getElementById('empty-state').classList.remove('hidden');
-            document.getElementById('code-output').textContent = "";
-            document.getElementById('gen-btn-text').textContent = "Create Game";
-            ['download-btn', 'copy-btn', 'fullscreen-btn', 'restart-btn'].forEach(id => {
-                document.getElementById(id).disabled = true;
-            });
-            document.getElementById('build-log').classList.add('hidden');
-        }
-
-        function switchTab(tab) {
-            const isPlay = tab === 'play';
-            document.getElementById('view-play').classList.toggle('hidden', !isPlay);
-            document.getElementById('view-code').classList.toggle('hidden', isPlay);
-
-            document.getElementById('tab-play').className = isPlay
-                ? "text-xs font-medium px-3 py-1 rounded-md bg-purple-600 text-white transition"
-                : "text-xs font-medium px-3 py-1 rounded-md text-slate-400 hover:text-white transition";
-            document.getElementById('tab-code').className = !isPlay
-                ? "text-xs font-medium px-3 py-1 rounded-md bg-purple-600 text-white transition"
-                : "text-xs font-medium px-3 py-1 rounded-md text-slate-400 hover:text-white transition";
-        }
-
-        function extractCleanHTML(raw) {
-            let cleaned = raw.trim();
-            const match = cleaned.match(/```html\s*([\s\S]*?)```/i) || cleaned.match(/```\s*([\s\S]*?)```/i);
-            if (match) cleaned = match[1].trim();
-            return cleaned;
-        }
-
-        async function generateGame() {
-            const prompt = document.getElementById('prompt-input').value.trim();
-            if (!prompt) {
-                alert("Please describe the game you want to create!");
-                return;
-            }
-
-            const { proxyUrl, geminiKey } = getConfig();
-            if (!proxyUrl && !geminiKey) {
-                openSettings();
-                return;
-            }
-
-            const genre = document.getElementById('genre-preset').value;
-            const btn = document.getElementById('generate-btn');
-            const logBox = document.getElementById('build-log');
-            const logTitle = document.getElementById('log-title');
-            const spinner = document.getElementById('log-spinner');
-
-            btn.disabled = true;
-            btn.classList.add('opacity-70');
-            logBox.classList.remove('hidden');
-            spinner.classList.remove('hidden');
-            logTitle.textContent = currentGameHTML ? "Updating game mechanics..." : "Building playable HTML5 game...";
-
-            const systemPrompt = `You are an expert HTML5 Canvas game developer and arcade game designer.
-Create a complete, self-contained, immediately playable single-file HTML5 game using HTML5 Canvas and vanilla JavaScript.
-Strict Rules:
-1. Output ONLY valid HTML starting with <!DOCTYPE html> and ending with </html>. No markdown or commentary outside code.
-2. Make the canvas responsive (fill 100% viewport cleanly with overflow:hidden and dark background) and include:
-   - Clear Title & "Click or Press SPACE to Start" overlay with visible controls instructions.
-   - Smooth 60fps requestAnimationFrame game loop, collision detection, particle effects, and progressive difficulty.
-   - Live Score & High Score (localStorage) HUD on screen.
-   - Synthesized retro sound effects using Web Audio API (no external audio files needed) with a Mute toggle button.
-   - Clean "Game Over" overlay with final score and instant "Play Again" button/key.
-   - Prevent default browser scrolling on Arrow keys and Spacebar (e.preventDefault()).
-   - Also support touch/click controls so mobile users can play too.
-3. Visual Aesthetic: ${genre}.`;
-
-            const userMessage = currentGameHTML
-                ? `Here is the current game HTML:\n\n${currentGameHTML}\n\nModify and improve this game according to:\n${prompt}`
-                : `Build a fun, polished, playable browser game based on: ${prompt}`;
-
-            try {
-                let rawOutput = "";
-
-                if (proxyUrl) {
-                    const res = await fetch(proxyUrl, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({ systemPrompt, userMessage })
-                    });
-                    if (!res.ok) throw new Error("Proxy error: " + res.status);
-                    const data = await res.json();
-                    rawOutput = data.html || data.text || "";
-                } else {
-                    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3.1-flash-lite-preview:generateContent?key=${encodeURIComponent(geminiKey)}`;
-                    const res = await fetch(endpoint, {
-                        method: "POST",
-                        headers: { "Content-Type": "application/json" },
-                        body: JSON.stringify({
-                            systemInstruction: { parts: [{ text: systemPrompt }] },
-                            contents: [{ role: "user", parts: [{ text: userMessage }] }],
-                            generationConfig: { temperature: 0.75 }
-                        })
-                    });
-                    const data = await res.json();
-                    if (data.error) throw new Error(data.error.message);
-                    rawOutput = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
-                }
-
-                const htmlCode = extractCleanHTML(rawOutput);
-                if (!htmlCode || !htmlCode.includes("<")) {
-                    throw new Error("AI returned invalid game code. Please try again.");
-                }
-
-                currentGameHTML = htmlCode;
-                renderGame(htmlCode);
-
-                spinner.classList.add('hidden');
-                logTitle.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-400 mr-1"></i> Game ready! Click the screen to play.`;
-                document.getElementById('gen-btn-text').textContent = "Update Game";
-                document.getElementById('prompt-input').value = "";
-                document.getElementById('prompt-input').placeholder = "Ask for game upgrades: e.g., 'Add a boss fight', 'Make player faster'...";
-
-            } catch (err) {
-                spinner.classList.add('hidden');
-                logTitle.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-rose-400 mr-1"></i> ${err.message}`;
-            } finally {
-                btn.disabled = false;
-                btn.classList.remove('opacity-70');
-            }
-        }
-
-        function renderGame(html) {
-            document.getElementById('empty-state').classList.add('hidden');
-            const frame = document.getElementById('game-frame');
-            frame.classList.remove('hidden');
-            frame.srcdoc = html;
-            frame.onload = () => frame.contentWindow?.focus();
-
-            document.getElementById('code-output').textContent = html;
-            ['download-btn', 'copy-btn', 'fullscreen-btn', 'restart-btn'].forEach(id => {
-                document.getElementById(id).disabled = false;
-            });
-        }
-
-        function restartGame() {
-            if (!currentGameHTML) return;
-            const frame = document.getElementById('game-frame');
-            frame.srcdoc = currentGameHTML;
-            frame.onload = () => frame.contentWindow?.focus();
-        }
-
-        function downloadGame() {
-            if (!currentGameHTML) return;
-            const blob = new Blob([currentGameHTML], { type: 'text/html' });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = 'ai-arcade-game.html';
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        function copyCode() {
-            if (!currentGameHTML) return;
-            navigator.clipboard.writeText(currentGameHTML);
-            const btn = document.getElementById('copy-btn');
-            btn.innerHTML = `<i class="fa-solid fa-check text-emerald-400 mr-1"></i>Copied`;
-            setTimeout(() => {
-                btn.innerHTML = `<i class="fa-regular fa-copy mr-1"></i>Copy`;
-            }, 1800);
-        }
-
-        function openFullscreen() {
-            if (!currentGameHTML) return;
-            const blob = new Blob([currentGameHTML], { type: 'text/html' });
-            window.open(URL.createObjectURL(blob), '_blank');
-        }
-    </script>
+    <script src="studio.js"></script>
 </body>
 </html>
