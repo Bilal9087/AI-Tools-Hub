@@ -47,7 +47,7 @@
 
 
 </head>
-<body class="bg-slate-950 text-slate-100 h-screen flex flex-col overflow-hidden font-sans">
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col font-sans"></body>
 
     <!-- Top Navigation Bar -->
     <header class="h-14 bg-slate-900 border-b border-slate-800 px-4 flex items-center justify-between shrink-0 z-20">
@@ -90,7 +90,7 @@
     </header>
 
     <!-- Main Split Workspace -->
-    <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
+    <main class="h-[calc(100vh-3.5rem)] shrink-0 flex flex-col md:flex-row overflow-hidden"></main>
 
         <!-- Left Panel: AI Prompt & Controls -->
         <aside class="w-full md:w-[380px] lg:w-[420px] bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col shrink-0 h-[46%] md:h-full">
@@ -217,6 +217,59 @@
             </div>
         </section>
     </main>
+    <!-- SEO Content & FAQ Section -->
+<section class="bg-slate-900 border-t border-slate-800 py-12 px-4 text-slate-300">
+    <div class="max-w-4xl mx-auto space-y-8">
+        <div>
+            <h2 class="text-xl font-bold text-white mb-2">Free AI Website Builder (HTML &amp; Tailwind CSS) — No Login Required</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+                SiteForge AI is a fast, browser-based <strong>free AI website builder</strong> that converts a single text prompt into clean, mobile-responsive <strong>HTML5 and Tailwind CSS</strong> code. Whether you need a SaaS landing page, agency portfolio, restaurant site, or e-commerce storefront, you can preview desktop, tablet, and mobile layouts live and download the complete <code>.HTML</code> file without creating an account.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                <h3 class="font-bold text-indigo-400 mb-1">1. Describe Your Website</h3>
+                <p class="text-slate-400">Enter your business niche, sections, and style preset (Modern SaaS, Dark Tech, Minimalist, or E-Commerce).</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                <h3 class="font-bold text-indigo-400 mb-1">2. Preview &amp; Refine Live</h3>
+                <p class="text-slate-400">Test responsiveness across Desktop, Tablet, and Mobile views and request instant follow-up edits in plain English.</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                <h3 class="font-bold text-indigo-400 mb-1">3. Export Clean HTML Code</h3>
+                <p class="text-slate-400">Copy or download a production-ready single-file HTML document ready to host on Vercel, Netlify, or GitHub Pages.</p>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <h2 class="text-lg font-bold text-white">Frequently Asked Questions</h2>
+            <details class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs">
+                <summary class="font-semibold text-slate-200 cursor-pointer">Is this a free SiteForge AI alternative without signup?</summary>
+                <p class="text-slate-400 mt-2">Yes. ForgeAI Hub's SiteForge AI runs directly in your browser with no account registration or monthly subscription required.</p>
+            </details>
+            <details class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs">
+                <summary class="font-semibold text-slate-200 cursor-pointer">Can I download and host the generated HTML/CSS code anywhere?</summary>
+                <p class="text-slate-400 mt-2">Yes, click Download .HTML to get a standalone HTML5 file styled with Tailwind CSS that works on any web host.</p>
+            </details>
+            <details class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs">
+                <summary class="font-semibold text-slate-200 cursor-pointer">Can I edit the generated website with follow-up prompts?</summary>
+                <p class="text-slate-400 mt-2">Yes. After the first build, type follow-up instructions like changing colors, adding pricing tables, or inserting an FAQ section to update the existing layout.</p>
+            </details>
+        </div>
+    </div>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Is this a free SiteForge AI alternative without signup?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. ForgeAI Hub's SiteForge AI runs directly in your browser with no account registration or monthly subscription required." } },
+        { "@type": "Question", "name": "Can I download and host the generated HTML/CSS code anywhere?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, click Download .HTML to get a standalone HTML5 file styled with Tailwind CSS that works on any web host." } },
+        { "@type": "Question", "name": "Can I edit the generated website with follow-up prompts?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. After the first build, type follow-up instructions like changing colors, adding pricing tables, or inserting an FAQ section to update the existing layout." } }
+      ]
+    }
+    </script>
+</section>
 
     <!-- API Settings Modal -->
     <div id="settings-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">

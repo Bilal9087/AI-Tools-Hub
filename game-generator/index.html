@@ -43,7 +43,7 @@
     <script data-cfasync="false" src="https://abscloud.org/1/f82690d8154571c505b1fc9d7ed172e2"></script>
     <script src="https://bauval.org/22/99e7f103be1703d4d270754f698f48eb"></script>
 </head>
-<body class="bg-[#090d16] text-slate-100 h-screen flex flex-col overflow-hidden font-sans">
+<body class="bg-[#090d16] text-slate-100 min-h-screen flex flex-col font-sans"></body>
 
     <!-- Top Header -->
     <header class="h-14 bg-slate-900/95 border-b border-slate-800 px-4 flex items-center justify-between shrink-0 z-20">
@@ -88,7 +88,7 @@
     </header>
 
     <!-- Main Split Studio -->
-    <main class="flex-1 flex flex-col md:flex-row overflow-hidden">
+    <main class="h-[calc(100vh-3.5rem)] shrink-0 flex flex-col md:flex-row overflow-hidden"></main>
 
         <!-- Left Sidebar: Prompt, Engine Mode & Autonomous Agent Steps -->
         <aside class="w-full md:w-[390px] lg:w-[430px] bg-slate-900 border-b md:border-b-0 md:border-r border-slate-800 flex flex-col shrink-0 h-[48%] md:h-full">
@@ -251,6 +251,59 @@
             </div>
         </section>
     </main>
+    <!-- SEO Content & FAQ Section -->
+<section class="bg-slate-900 border-t border-slate-800 py-12 px-4 text-slate-300">
+    <div class="max-w-4xl mx-auto space-y-8">
+        <div>
+            <h2 class="text-xl font-bold text-white mb-2">Free AI 3D &amp; 2D Game Generator — Play Online &amp; Export Android APK</h2>
+            <p class="text-sm text-slate-400 leading-relaxed">
+                ArcadeForge AI is a multi-agent <strong>AI game generator</strong> that builds playable <strong>3D Three.js</strong> first-person shooters, 3D highway racing games, and <strong>2D HTML5 Canvas</strong> arcade games from a single text prompt. Every project includes modular <code>world_models.js</code> and <code>game_core.js</code> files, sound effects, HUD counters, and a 1-click <strong>Android APK</strong> Capacitor project export.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                <h3 class="font-bold text-purple-400 mb-1">1. Choose 3D Three.js or 2D</h3>
+                <p class="text-slate-400">Pick a 3D tactical FPS, 3D car racer, or 2D retro platformer preset—or describe custom weapons, enemies, and win rules.</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                <h3 class="font-bold text-purple-400 mb-1">2. Play &amp; Inspect Multi-File Code</h3>
+                <p class="text-slate-400">Test your game immediately inside the browser stage with mouse-lock controls and inspect all generated source files.</p>
+            </div>
+            <div class="bg-slate-950 border border-slate-800 rounded-xl p-4">
+                <h3 class="font-bold text-amber-400 mb-1">3. Export ZIP or Build Android APK</h3>
+                <p class="text-slate-400">Download the complete Capacitor + GitHub Actions APK bundle to compile an installable Android <code>.apk</code> in the cloud.</p>
+            </div>
+        </div>
+
+        <div class="space-y-3">
+            <h2 class="text-lg font-bold text-white">Frequently Asked Questions</h2>
+            <details class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs">
+                <summary class="font-semibold text-slate-200 cursor-pointer">Can I create 3D browser games with AI without coding?</summary>
+                <p class="text-slate-400 mt-2">Yes. Select the 3D Three.js engine mode and describe your game world, player controls, and enemy behavior to generate a playable 3D game automatically.</p>
+            </details>
+            <details class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs">
+                <summary class="font-semibold text-slate-200 cursor-pointer">How does the Android APK export work?</summary>
+                <p class="text-slate-400 mt-2">Click Build APK to download a pre-configured Capacitor project with <code>capacitor.config.json</code> and a GitHub Actions workflow that compiles your Android APK automatically.</p>
+            </details>
+            <details class="bg-slate-950 border border-slate-800 rounded-xl p-4 text-xs">
+                <summary class="font-semibold text-slate-200 cursor-pointer">Is ArcadeForge AI free to use?</summary>
+                <p class="text-slate-400 mt-2">Yes, you can generate, play, and download unlimited HTML5 and Three.js game projects directly in your browser for free.</p>
+            </details>
+        </div>
+    </div>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Can I create 3D browser games with AI without coding?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Select the 3D Three.js engine mode and describe your game world, player controls, and enemy behavior to generate a playable 3D game automatically." } },
+        { "@type": "Question", "name": "How does the Android APK export work?", "acceptedAnswer": { "@type": "Answer", "text": "Click Build APK to download a pre-configured Capacitor project with capacitor.config.json and a GitHub Actions workflow that compiles your Android APK automatically." } },
+        { "@type": "Question", "name": "Is ArcadeForge AI free to use?", "acceptedAnswer": { "@type": "Answer", "text": "Yes, you can generate, play, and download unlimited HTML5 and Three.js game projects directly in your browser for free." } }
+      ]
+    }
+    </script>
+</section>
 
     <!-- API Settings Modal -->
     <div id="settings-modal" class="hidden fixed inset-0 bg-black/75 backdrop-blur-sm z-50 flex items-center justify-center p-4">
