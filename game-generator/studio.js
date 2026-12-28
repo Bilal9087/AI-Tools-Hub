@@ -321,6 +321,22 @@ window.GameWorld = {
   buildEnvironment(scene) {
     scene.background = new THREE.Color("${skyColor}");
     scene.fog = new THREE.FogExp2("${fogColor}", 0.0065);
+    // 1. Sky Gradient Dome
+    const skyCanvas = document.createElement('canvas');
+    skyCanvas.width = 2;
+    skyCanvas.height = 256;
+    const sCtx = skyCanvas.getContext('2d');
+    const grad = sCtx.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, '#1e3a5f');
+    grad.addColorStop(0.55, "${skyColor}");
+    grad.addColorStop(1, "${fogColor}");
+    sCtx.fillStyle = grad;
+    sCtx.fillRect(0, 0, 2, 256);
+    const skyDome = new THREE.Mesh(
+      new THREE.SphereGeometry(220, 24, 16),
+      new THREE.MeshBasicMaterial({ map: new THREE.CanvasTexture(skyCanvas), side: THREE.BackSide, fog: false })
+    );
+    scene.add(skyDome);
 
     const hemi = new THREE.HemisphereLight(0xffffff, 0x334155, 1.05);
     hemi.position.set(0, 60, 0);
@@ -337,7 +353,7 @@ window.GameWorld = {
     groundTex.repeat.set(32, 32);
     const ground = new THREE.Mesh(
       new THREE.PlaneGeometry(260, 260),
-      new THREE.MeshStandardMaterial({ map: groundTex, roughness: 0.92 })
+      new THREE.MeshStandardMaterial({ map: groundTex, bumpMap: groundTex, bumpScale: 0.18, roughness: 0.92 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
@@ -357,7 +373,7 @@ window.GameWorld = {
     const obstacleMeshes = [];
 
     const wallTex = this.makeTexture('concrete', "${buildingColor}");
-    const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, roughness: 0.78 });
+    const wallMat = new THREE.MeshStandardMaterial({ map: wallTex, bumpMap: wallTex, bumpScale: 0.15, roughness: 0.78 });
     const roofMat = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.7 });
     const woodTex = this.makeTexture('wood', "#854d0e");
     const crateMat = new THREE.MeshStandardMaterial({ map: woodTex, roughness: 0.82 });
@@ -711,6 +727,9 @@ function buildVerified3DCoreCode(spec) {
     renderer.setSize(w, h);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.1;
     wrap.innerHTML = '';
     wrap.appendChild(renderer.domElement);
 

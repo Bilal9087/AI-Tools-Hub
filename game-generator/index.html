@@ -118,6 +118,18 @@
                         class="mt-2.5 w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold text-sm py-2.5 px-4 rounded-xl shadow-lg shadow-purple-600/25 flex items-center justify-center gap-2 transition cursor-pointer">
                         <i class="fa-solid fa-wand-magic-sparkles"></i>
                         <span id="gen-btn-text">Run Multi-Agent Game Builder</span>
+                        <!-- Quick Visual Mood Tweaks -->
+<div class="mt-2 flex flex-wrap gap-1.5">
+  <button type="button" onclick="useSample(document.getElementById('prompt-input').value + ' Set the mission at night with heavy fog and glowing watchtower spotlights.', 'threejs-3d', 'Tactical Military FPS (IGI Style)')" class="text-[10px] bg-slate-800 hover:bg-purple-900/60 text-slate-300 px-2 py-1 rounded border border-slate-700 transition">
+    <i class="fa-solid fa-moon mr-1 text-amber-300"></i>Night Ops
+  </button>
+  <button type="button" onclick="useSample(document.getElementById('prompt-input').value + ' Add desert storm atmosphere with warm sunset sky and dusty fog.', 'threejs-3d', 'Tactical Military FPS (IGI Style)')" class="text-[10px] bg-slate-800 hover:bg-amber-900/50 text-slate-300 px-2 py-1 rounded border border-slate-700 transition">
+    <i class="fa-solid fa-sun mr-1 text-orange-400"></i>Desert Sunset
+  </button>
+  <button type="button" onclick="useSample(document.getElementById('prompt-input').value + ' Make it harder with 10 patrolling enemy soldiers and faster combat.', 'threejs-3d', 'Tactical Military FPS (IGI Style)')" class="text-[10px] bg-slate-800 hover:bg-rose-900/50 text-slate-300 px-2 py-1 rounded border border-slate-700 transition">
+    <i class="fa-solid fa-skull mr-1 text-rose-400"></i>Hard Mode (10 Enemies)
+  </button>
+</div>
                     </button>
                 </div>
 
