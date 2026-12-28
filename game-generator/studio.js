@@ -689,14 +689,19 @@ function buildVerified3DCoreCode(spec) {
   let isDragging = false, lastMouseX = 0, lastMouseY = 0;
   let joyVecZ = 0;
 
-  const state = {
+const state = {
     started: false,
     ended: false,
+    wave: 1,
+    maxWaves: 3,
     hp: 100,
     ammo: 30,
     maxAmmo: 30,
+    reserveAmmo: 90,
     reloading: false,
     score: 0,
+    combo: 1,
+    comboTimer: 0,
     enemiesLeft: ${enemyCount},
     recoil: 0
   };
@@ -879,7 +884,14 @@ function buildVerified3DCoreCode(spec) {
             updateMissionText();
 
             if (state.enemiesLeft <= 0) {
-              triggerVictory();
+              if (state.wave < state.maxWaves) {
+                state.wave++;
+                missionBanner.style.borderLeftColor = '#38bdf8';
+                missionBanner.textContent = 'WAVE ' + state.wave + ' INCOMING! Reinforcements deployed...';
+                setTimeout(() => spawnWave(state.wave), 1800);
+              } else {
+                triggerVictory();
+              }
             }
           }
         }
@@ -1188,6 +1200,45 @@ function buildVerified3DCoreCode(spec) {
     }
 
     renderer.render(scene, camera);
+  }
+    function spawnWave(waveNum) {
+    const count = waveNum === 1 ? ${enemyCount} : waveNum === 2 ? ${enemyCount + 2} : ${enemyCount + 3};
+    enemies.forEach(e => scene.remove(e.mesh));
+    enemies = [];
+    state.enemiesLeft = count;
+
+    for (let i = 0; i < count; i++) {
+      const [sx, sz] = spawnPoints[i % spawnPoints.length];
+      const e = window.GameWorld.createEnemySoldier(scene, sx, sz, i);
+      const isBoss = (waveNum === state.maxWaves && i === 0);
+      const isRusher = (!isBoss && waveNum >= 2 && i % 3 === 0);
+
+      if (isBoss) {
+        e.mesh.scale.set(1.35, 1.35, 1.35);
+        e.health = 320;
+        e.maxHealth = 320;
+        e.speed = 4.2;
+        e.damage = ${enemyDamage * 2};
+        e.isBoss = true;
+      } else if (isRusher) {
+        e.health = 85;
+        e.maxHealth = 85;
+        e.speed = 5.6;
+        e.damage = ${enemyDamage};
+        e.isRusher = true;
+      } else {
+        e.speed = 3.2;
+        e.damage = ${enemyDamage};
+      }
+      e.alerted = waveNum >= 2;
+      enemies.push(e);
+    }
+
+    missionBanner.style.borderLeftColor = waveNum === state.maxWaves ? '#ef4444' : '#fbbf24';
+    missionBanner.textContent = waveNum === state.maxWaves
+      ? 'FINAL WAVE ' + waveNum + ': Eliminate the Heavy Commander & Squad!'
+      : 'WAVE ' + waveNum + ' / ' + state.maxWaves + ': Neutralize all hostiles (' + count + ')';
+    updateHUD();
   }
 
   init3D();
