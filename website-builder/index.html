@@ -460,9 +460,32 @@
 
             const { proxyUrl, geminiKey } = getConfig();
             if (!proxyUrl && !geminiKey) {
-                openSettings();
-                return;
-            }
+  // Settings modal kholne ke bajaye working demo load karein
+  const demoHTML = `<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <script src="https://cdn.tailwindcss.com"><\/script>
+</head>
+<body class="bg-slate-950 text-white font-sans p-10 text-center">
+  <span class="px-3 py-1 rounded-full text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/40">Live Demo Preview</span>
+  <h1 class="text-4xl font-extrabold mt-4">Sample AI-Generated Website</h1>
+  <p class="text-slate-400 mt-3 max-w-xl mx-auto">Yeh ek live demo output hai. Custom prompt ke saath apni website generate karne ke liye top-right <b>API Setup</b> button par click karke apni free Gemini key lagayein.</p>
+  <button class="mt-6 px-6 py-3 rounded-xl bg-indigo-600 font-bold hover:bg-indigo-500">Get Started</button>
+</body>
+</html>`;
+
+  currentHTML = demoHTML;
+  renderOutput(demoHTML);
+
+  const logBox = document.getElementById('build-log');
+  const logTitle = document.getElementById('log-title');
+  const spinner = document.getElementById('log-spinner');
+  logBox.classList.remove('hidden');
+  spinner.classList.add('hidden');
+  logTitle.innerHTML = `<i class="fa-solid fa-eye text-amber-400 mr-1"></i> Showing Demo Output — Apni free API key laga kar custom prompt run karein.`;
+  return;
+}
 
             const style = document.getElementById('style-preset').value;
             const btn = document.getElementById('generate-btn');
